@@ -15,7 +15,7 @@
               </select>
             </div>
           </div>
-          <textarea v-model="store.sql" rows="12" class="w-full bg-slate-900 border border-slate-600 rounded px-3 py-2 text-sm font-mono text-green-400 focus:outline-none focus:border-cyan-500 resize-none"></textarea>
+          <SqlEditor v-model="store.sql" />
           <button @click="store.analyze" class="w-full mt-3 py-2 bg-cyan-600 hover:bg-cyan-500 rounded text-sm font-bold">分析查询</button>
         </div>
         <div class="bg-slate-800 rounded-lg p-4 border border-slate-700">
@@ -75,6 +75,7 @@
 <script setup lang="ts">
 import { ref, watch, onMounted, defineComponent, h } from 'vue'
 import { useSQLStore, SQL_TEMPLATES, SCHEMA_TABLES } from './store/sql'
+import SqlEditor from './components/SqlEditor.vue'
 
 const store = useSQLStore()
 const erCanvasRef = ref<HTMLCanvasElement | null>(null)
